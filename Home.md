@@ -4,9 +4,10 @@ Le but de ce module était d’introduire les mécanismes de fonctionnement des 
 Un champs de recherche permet de choisir un pokémon. Pour ce faire, la liste des pokémons disponibles dans l’API est téléchargée lors du lancement de l’application (uniquement les noms et URL de ceux-ci). Cette liste pourrait être concaténée avec une liste de pokémons “locale” spécifique à l’utilisateur (pokémons ajoutés ou modifiés). Un autre composant affichera cette liste de pokémons (photo, nom et identifiant) petit à petit, par groupe de 20, pour éviter de surcharger l’affichage sur des ordinateurs peu rapides. Un bouton permet alors d’afficher les 20 suivants. Les images des précédents pokémons étant déjà chargées, j’ai fait le postulat que cela ne surchargerait pas trop les machines asmathiques, c’est pourquoi la liste sera concaténée à chaque fois.
 La sélection d’un pokémon dans le champs de recherche ou dans la liste complète ouvre une fenêtre en sur-impression (un dialog) affichant les données détaillées du pokémon.
 # Architecture envisagée
-
+![](https://github.com/benoit-bernier/IHM/blob/master/src/assets/CR%20IHM%20(1).png)
 Je souhaitais proposer deux services : un premier permettant de récupérer les JSON depuis l’API, et un second proposant le stockage des données. Mes différents composants (les premiers envisagés étaient la barre de recherche, l’affichage global (la liste des pokémons), et l’affichage spécifique d’un pokémon, avec des données plus complètes.
 # Architecture actuelle
+![](https://github.com/benoit-bernier/IHM/blob/master/src/assets/CR%20IHM.png)
 Mon architecture actuelle respecte presque ce que j’avais envisagé au début. J’ai cependant été coincé sur la conception de mon service de stockage des données. En effet, je ne pouvais pas utiliser la fonction d’ordre supérieur permettant de créer les objets à partir de d’un Json, le service me rendant un objet observable.
 J’ai essayé la solution suivante :
 ```typescript
